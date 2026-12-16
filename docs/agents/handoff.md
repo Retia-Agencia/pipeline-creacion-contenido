@@ -46,7 +46,7 @@ dentro de blockquotes que se acaban de archivar.
 > Hecho con `/delegate` (Codex, effort medium) en la rama `fix/motor-cierre-170`, unida a `main`.
 > ✅ **`n8n:push -- motor --apply` de los 9 nodos** (a pedido de Mani, 21/10 14:41 UTC; snapshot de
 > rollback `core/scripts/.n8n-snapshots/motor-2026-10-21T14-41-12-445Z.json`). `n8n:diff` del motor:
-> solo las 3 diferencias viejas, sin `[orden]`. Falta el deploy del cockpit (etiqueta del Feed). Sin
+> solo las 3 diferencias viejas, sin `[orden]`. El deploy del cockpit (etiqueta del Feed) salió ese mismo día (corregido el 16/12, ver abajo). Sin
 > migraciones ni escrituras a Supabase.
 
 - **C8 · `es_fijado` por fecha** (`Normalizar IG`): `es_fijado = isPinned || publicado < desde de su
@@ -67,7 +67,7 @@ dentro de blockquotes que se acaban de archivar.
 - **UI:** la etiqueta de rendimiento va primera en el subtítulo de la tarjeta del Feed, así no la tapa el "…".
 - **Verificado:** `test-nodos` 436 ✅ (8 checks nuevos) · `auditar-workflows` sin hallazgos · `validate`
   verde · dashboard typecheck + 641 tests verdes.
-- **⏭️ Para cerrarlo:** deploy del cockpit · 🐤 en la próxima corrida: `runs.metricas` trae
+- **⏭️ Para cerrarlo:** ~~deploy del cockpit~~ (✅ salió el 21/10, ver abajo) · 🐤 en la próxima corrida: `runs.metricas` trae
   `por_proyecto` y ningún `etapa_en` posterior a `fin`.
 - 🩸 **El deploy automático del cockpit está bloqueado (21/10).** El push de `a63534a` no generó deploy:
   Vercel respondió *"The commit author email (manuelmejiaarana@gmail.com) is not a valid email address"*.
@@ -78,7 +78,16 @@ dentro de blockquotes que se acaban de archivar.
   `vercel deploy --prod` por CLI quedaron en `UNKNOWN` y se cortaron por pedido de Mani.
   **Arreglo propuesto:** un equipo Pro de la agencia con Daniel y Mani como miembros, y transferirle
   `pipeline-creacion-contenido` y `retia-metrics` (Vercel transfiere proyectos con dominios y env vars).
-  Hasta entonces, la etiqueta del Feed no está en producción.
+  ~~Hasta entonces, la etiqueta del Feed no está en producción.~~
+  ✅ **Corrección (16/12): el deploy SÍ salió.** Los estados de commit y los deployments de GitHub
+  (los que publica la integración de Vercel) dan `a63534a` y `89bc899` en **Production, "Deployment
+  has completed"**, el 21/10 a las 14:56 y 15:15 UTC. Lo más probable es que el rechazo fuera de un
+  primer intento y que un reintento pasara (sin causa verificada). Los 4 commits del 10/11 (`9dcd685`,
+  `67130c3`, `678a0ef`, `4e7c709`) también están en Production desde el 11/11 04:22-04:32 UTC, después
+  de aplicar la `049`. ⇒ **La etiqueta del Feed debería estar en producción.** Se midió por el estado
+  que reporta Vercel, no abriendo el cockpit. El equipo Pro sigue siendo una buena idea, pero ya no
+  desbloquea nada urgente. Se re-mide con
+  `gh api repos/Agencia-Dani/pipeline-creacion-contenido/deployments?per_page=5`.
 
 ## 🚦 ARRANCÁ POR ACÁ — CIERRE 171 (2026-10-20): con el piso pasan 2 por corrida, el viral sí está, y el pool se sigue revisando (C10)
 
