@@ -333,7 +333,7 @@ el circuito entero, de punta a punta:
 > *Generalizable: un indicador nuevo se elige contra los que YA están en esa línea, no en abstracto.*
 >
 > ✅ **`Reintentar` y `Abandonar` tenían el MISMO bug dentro de una tanda abierta, y se cerró el
-> 20/08** ([PR #4](https://github.com/Agencia-Dani/pipeline-creacion-contenido/pull/4), cierre 112):
+> 20/08** ([PR #4](https://github.com/Retia-Agencia/pipeline-creacion-contenido/pull/4), cierre 112):
 > los dos hacen `router.refresh()`, que no toca el `useState` de `tanda.tsx`. No se notó antes
 > porque esos botones también salen en la **tarjeta de fallidas**, que sí es server-rendered y ahí
 > el refresh funciona. El arreglo: `tanda.tsx` recarga sus filas cuando cambian los contadores de la

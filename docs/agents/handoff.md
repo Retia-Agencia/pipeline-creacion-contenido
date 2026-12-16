@@ -87,7 +87,7 @@ dentro de blockquotes que se acaban de archivar.
   de aplicar la `049`. ⇒ **La etiqueta del Feed debería estar en producción.** Se midió por el estado
   que reporta Vercel, no abriendo el cockpit. El equipo Pro sigue siendo una buena idea, pero ya no
   desbloquea nada urgente. Se re-mide con
-  `gh api repos/Agencia-Dani/pipeline-creacion-contenido/deployments?per_page=5`.
+  `gh api repos/Retia-Agencia/pipeline-creacion-contenido/deployments?per_page=5`.
 
 ## 🚦 ARRANCÁ POR ACÁ — CIERRE 171 (2026-10-20): con el piso pasan 2 por corrida, el viral sí está, y el pool se sigue revisando (C10)
 
